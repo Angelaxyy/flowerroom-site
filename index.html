@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="从大厅进入四个房间，探索 FlowerRoom 的图画与文字。">
+    <title>FlowerRoom</title>
+    <link rel="stylesheet" href="./styles/site.css">
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.js" } }
+    </script>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#hall" aria-label="FlowerRoom 大厅">FlowerRoom</a>
+    </header>
+    <main id="scene">
+      <p role="status">正在加载房间…</p>
+    </main>
+    <noscript>请启用 JavaScript 后进入房间。</noscript>
+  </body>
+</html>

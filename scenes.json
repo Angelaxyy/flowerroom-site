@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hall",
+    "title": "大厅",
+    "description": "选择一间房，进入 FlowerRoom。",
+    "artworks": []
+  },
+  {
+    "id": "room-1",
+    "title": "房间一",
+    "description": "",
+    "artworks": []
+  },
+  {
+    "id": "room-2",
+    "title": "房间二",
+    "description": "",
+    "artworks": []
+  },
+  {
+    "id": "room-3",
+    "title": "房间三",
+    "description": "",
+    "artworks": []
+  },
+  {
+    "id": "room-4",
+    "title": "房间四",
+    "description": "",
+    "artworks": []
+  }
+]
