@@ -18,9 +18,20 @@ export function bindInteractions(canvas, world, camera, room, status, signal) {
   }
   canvas.addEventListener("pointerdown", event => { start = [event.clientX,event.clientY]; }, { signal });
   canvas.addEventListener("pointerup", event => {
-    if (!start || Math.hypot(event.clientX-start[0], event.clientY-start[1]) > 5) return;
+    const pressed = start;
+    start = null;
+    if (!pressed || event.button !== 0) return;
+    const locked = document.pointerLockElement === canvas;
+    if (!locked && Math.hypot(event.clientX-pressed[0], event.clientY-pressed[1]) > 5) return;
     const box = canvas.getBoundingClientRect();
-    coords.set((event.clientX-box.left)/box.width*2-1, 1-(event.clientY-box.top)/box.height*2);
+    if (locked) {
+      coords.set(0,0);
+      const marker = document.elementFromPoint(box.left + box.width/2, box.top + box.height/2)?.closest(".tree-marker");
+      if (marker && canvas.parentElement.contains(marker)) {
+        marker.click();
+        return;
+      }
+    } else coords.set((event.clientX-box.left)/box.width*2-1, 1-(event.clientY-box.top)/box.height*2);
     ray.setFromCamera(coords,camera);
     let node = ray.intersectObjects(world.children,true)[0]?.object;
     while (node && !node.userData.roomObject) node = node.parent;

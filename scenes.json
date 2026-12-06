@@ -7,23 +7,47 @@
   },
   {
     "id": "room-1",
-    "title": "房间一",
-    "description": "",
-    "artworks": [],
+    "title": "房间一 · 世界树",
+    "description": "沿树根走入群枝之间。朱鹭引路，蛇沿树干向树冠攀行。",
+    "artworks": [
+      {
+        "id": "design-view",
+        "src": "resources/rooms/room-1/assets/images/design-view.jpg",
+        "title": "世界树的五个停点",
+        "description": "入口石径通向树根，四段高架步道把树根、三层枝台和树冠连起来。塔罗牌、水晶球等七个展位分布在不同高度；抬头可以看见枝下星灯和月牙观星台。",
+        "alt": "世界树从中央向屋顶展开，层叠枝台与步道围绕主干。"
+      }
+    ],
     "roomFile": "rooms/room-1/room.json"
   },
   {
     "id": "room-2",
-    "title": "房间二",
-    "description": "",
-    "artworks": [],
+    "title": "房间二 · 0315",
+    "description": "沙发朝着山湖。桌上摊着一本小册子，鱼群正从草叶间游过。",
+    "artworks": [
+      {
+        "id": "design-view",
+        "src": "resources/rooms/room-2/assets/images/design-view.jpg",
+        "title": "从沙发望向山湖",
+        "description": "弧墙围住左侧沙发，中央矮桌和右侧窗桌之间留出绕行的路。大小圆窗把湖面、针叶林与山脊框进室内。开场时，鱼游过的位置逐段长出家具和窗缘；走近花床，草叶会点头。",
+        "alt": "左侧曲线沙发与中央矮桌面向多孔窗墙，右侧有草丛和窗边小桌。"
+      }
+    ],
     "roomFile": "rooms/room-2/room.json"
   },
   {
     "id": "room-3",
-    "title": "房间三",
-    "description": "",
-    "artworks": [],
+    "title": "房间三 · 奔跑的 Chair Man",
+    "description": "从树下出发，跟一把奔跑的椅子去看窗外的世界。",
+    "artworks": [
+      {
+        "id": "design-view",
+        "src": "resources/rooms/room-3/assets/images/design-view.jpg",
+        "title": "树下的回应与门后的阅读小廊",
+        "description": "椅子从树旁跑向朋友，回应沿枝条传开，纸飞机描出望向早春树林的窗框。正面拱门后，五级台阶通往阅读小廊。可以登上高台回望，也可以点桌上的眼镜，让眼前的房间折成八瓣。",
+        "alt": "大树横跨工作室，Chair Man 位于树右侧，拱门和斜窗分居两侧。"
+      }
+    ],
     "roomFile": "rooms/room-3/room.json"
   },
   {

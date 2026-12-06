@@ -23,8 +23,9 @@ export function releaseScene(root) {
 export async function buildScene(world, { scene, assets }, signal) {
   const { width, depth, height } = scene;
   world.background = new THREE.Color(0x28252c);
-  world.add(new THREE.HemisphereLight(0xfffaf3, 0x888090, 2));
-  const light = new THREE.DirectionalLight(0xfff0de, 2);
+  const whiteboxLighting = scene.lakeGarden || scene.worldTree;
+  world.add(new THREE.HemisphereLight(whiteboxLighting ? 0xffffff : 0xfffaf3, whiteboxLighting ? 0x707070 : 0x888090, whiteboxLighting ? 1.15 : 2));
+  const light = new THREE.DirectionalLight(whiteboxLighting ? 0xffffff : 0xfff0de, whiteboxLighting ? 1.45 : 2);
   light.position.set(3, 6, 4);
   world.add(light);
   function panel(w, h, d, x, y, z, color) {
@@ -33,10 +34,12 @@ export async function buildScene(world, { scene, assets }, signal) {
     world.add(mesh);
     return mesh;
   }
-  const floor = panel(width, .1, depth, 0, -.05, 0, 0xbab1ab);
-  panel(width, height, .1, 0, height/2, -depth/2 - .05, 0xcac4c3);
-  panel(.1, height, depth, -width/2 - .05, height/2, 0, 0xb7afb7);
-  if (scene.floorTexture) {
+  const floor = scene.lakeGarden ? null : panel(width, .1, depth, 0, -.05, 0, scene.worldTree ? 0xffffff : 0xbab1ab);
+  if (!scene.worldTree && !scene.lakeGarden && !scene.chairStudio) {
+    panel(width, height, .1, 0, height/2, -depth/2 - .05, 0xcac4c3);
+    panel(.1, height, depth, -width/2 - .05, height/2, 0, 0xb7afb7);
+  }
+  if (floor && scene.floorTexture) {
     const texture = await new THREE.TextureLoader().loadAsync(assets[scene.floorTexture].src);
     if (signal.aborted) { texture.dispose(); return; }
     texture.colorSpace = THREE.SRGBColorSpace;
@@ -53,3 +56,7 @@ export async function buildScene(world, { scene, assets }, signal) {
     world.add(model);
   }
 }
+
+
+
+

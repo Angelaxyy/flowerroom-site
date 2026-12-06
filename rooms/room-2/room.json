@@ -1,1 +1,1 @@
-{"scene":{"width":8,"depth":8,"height":3,"preview":{"position":[7,6,8],"target":[0,1,0]},"walkStart":[0,1.55,3],"objects":[],"artworks":[]},"interactions":[],"assets":{}}
+{"scene":{"width":15,"depth":17,"height":6.4,"preview":{"position":[0.35,2,5.85],"target":[0.1,1.68,-3.2]},"walkStart":[0.35,1.55,5.55],"lakeGarden":{"pages":["从沙发看过去，湖面藏在圆窗里。","鱼从草叶间游向窗边。","沿着弧墙走一圈，再回到茶桌旁。"]},"objects":[],"artworks":[{"id":"design-view","image":"design-view"}]},"interactions":[],"assets":{"design-view":{"src":"resources/rooms/room-2/assets/images/design-view.jpg","kind":"images"}}}

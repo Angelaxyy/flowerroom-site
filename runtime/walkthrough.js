@@ -5,6 +5,45 @@ export function walkthrough(canvas, pad, camera, scene, signal) {
   let active = false;
   let pointer = null;
   let lastX, lastY;
+  const stage = canvas.parentElement;
+  let hoverLook = false;
+  function rotate(dx, dy) {
+    camera.rotation.y -= dx * .0032;
+    camera.rotation.x = MathUtils.clamp(camera.rotation.x - dy * .0032, -1.4, 1.4);
+  }
+  function releaseMouse() {
+    hoverLook = false;
+    stage.classList.remove("mouse-look");
+    if (document.pointerLockElement === canvas) document.exitPointerLock();
+  }
+  function fallback() {
+    if (active && !signal.aborted) hoverLook = true;
+  }
+  function captureMouse() {
+    if (!active || document.pointerLockElement === canvas) return;
+    if (!canvas.requestPointerLock) { fallback(); return; }
+    try { canvas.requestPointerLock()?.catch(fallback); } catch { fallback(); }
+  }
+  document.addEventListener("pointerlockchange", () => {
+    const locked = document.pointerLockElement === canvas;
+    if (locked && !active) { releaseMouse(); return; }
+    stage.classList.toggle("mouse-look", locked);
+    hoverLook = false;
+    keys.clear();
+  }, { signal });
+  document.addEventListener("pointerlockerror", fallback, { signal });
+  document.addEventListener("mousemove", event => {
+    if (active && document.pointerLockElement === canvas) rotate(event.movementX, event.movementY);
+  }, { signal });
+  stage.addEventListener("mousemove", event => {
+    if (active && hoverLook && document.pointerLockElement !== canvas && !event.sourceCapabilities?.firesTouchEvents) {
+      rotate(event.movementX, event.movementY);
+    }
+  }, { signal });
+  canvas.addEventListener("keydown", event => {
+    if (event.key === "Escape") releaseMouse();
+  }, { signal });
+  signal.addEventListener("abort", releaseMouse, { once: true });
   const speeds = { KeyW: [0,-1], ArrowUp: [0,-1], KeyS: [0,1], ArrowDown: [0,1],
     KeyA: [-1,0], ArrowLeft: [-1,0], KeyD: [1,0], ArrowRight: [1,0] };
   canvas.addEventListener("keydown", event => {
@@ -16,6 +55,13 @@ export function walkthrough(canvas, pad, camera, scene, signal) {
   canvas.addEventListener("pointerdown", event => {
     if (!active || pointer !== null) return;
     canvas.focus();
+    if (event.pointerType === "mouse") {
+      if (event.button === 0 && !hoverLook && document.pointerLockElement !== canvas) {
+        captureMouse();
+        event.stopImmediatePropagation();
+      }
+      return;
+    }
     pointer = event.pointerId;
     canvas.setPointerCapture(pointer);
     lastX = event.clientX;
@@ -23,8 +69,7 @@ export function walkthrough(canvas, pad, camera, scene, signal) {
   }, { signal });
   canvas.addEventListener("pointermove", event => {
     if (pointer !== event.pointerId) return;
-    camera.rotation.y -= (event.clientX - lastX) * .005;
-    camera.rotation.x = MathUtils.clamp(camera.rotation.x - (event.clientY - lastY) * .005, -1.4, 1.4);
+    rotate(event.clientX - lastX, event.clientY - lastY);
     lastX = event.clientX;
     lastY = event.clientY;
   }, { signal });
@@ -50,7 +95,8 @@ export function walkthrough(canvas, pad, camera, scene, signal) {
         camera.position.fromArray(scene.walkStart);
         camera.rotation.set(0,0,0,"YXZ");
         canvas.focus();
-      }
+        if (window.matchMedia("(pointer: fine)").matches) captureMouse();
+      } else releaseMouse();
     },
     update(seconds) {
       if (!active || !keys.size) return;
