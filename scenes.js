@@ -1,9 +1,10 @@
 export class Scene {
-  constructor({ id, title, description, artworks }) {
+  constructor({ id, title, description, artworks, roomFile }) {
     this.id = id;
     this.title = title;
     this.description = description;
     this.artworks = artworks;
+    this.roomFile = roomFile;
   }
 
   get href() {

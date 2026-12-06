@@ -9,24 +9,28 @@
     "id": "room-1",
     "title": "房间一",
     "description": "",
-    "artworks": []
+    "artworks": [],
+    "roomFile": "rooms/room-1/room.json"
   },
   {
     "id": "room-2",
     "title": "房间二",
     "description": "",
-    "artworks": []
+    "artworks": [],
+    "roomFile": "rooms/room-2/room.json"
   },
   {
     "id": "room-3",
     "title": "房间三",
     "description": "",
-    "artworks": []
+    "artworks": [],
+    "roomFile": "rooms/room-3/room.json"
   },
   {
     "id": "room-4",
     "title": "房间四",
     "description": "",
-    "artworks": []
+    "artworks": [],
+    "roomFile": "rooms/room-4/room.json"
   }
 ]

@@ -149,3 +149,24 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .room-link { transition: none; }
 }
+
+.room-player { margin-top: 1.5rem; }
+.room-player canvas {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 55vh, 36rem);
+  border: 1px solid var(--edge);
+  touch-action: none;
+}
+.room-controls, .walk-pad { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+.walk-pad[hidden] { display: none; }
+.room-player button {
+  font: inherit;
+  color: inherit;
+  background: #302833;
+  border: 1px solid var(--edge);
+  padding: .5rem 1rem;
+  cursor: pointer;
+}
+.room-player button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.room-help { color: var(--muted); }
